@@ -15,3 +15,15 @@ def getAnimalsDictionariesFromFile(fileName: str) -> tuple[dict, dict]:
             indexAnimals[i] = animalsNames[i]
 
     return animalsIndex, indexAnimals
+
+
+def fillListFromFileContent(fileName: str, matrix: list) -> None:
+    with open("./ressources/" + fileName, "r") as file:
+        animalsCount = int(file.readline().replace('\n', ''))
+        file.readline()
+        for i in range(animalsCount):
+            whoEatWho = file.readline().replace('\n', '').split(' ')
+            matrix.append([])
+            for j in range(len(whoEatWho)):
+                matrix[i].append(int(whoEatWho[j]))
+        file.close()
