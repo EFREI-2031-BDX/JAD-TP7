@@ -1,9 +1,9 @@
+from foodChain import *
 from manageFile import getAnimalsDictionariesFromFile, fillListFromFileContent
 
 if __name__ == '__main__':
-    a, b = getAnimalsDictionariesFromFile('chaine.txt')
-    print(a)
-    print(b)
+    animalsIndex, indexAnimals = getAnimalsDictionariesFromFile('chaine.txt')
     matrixWhoEatWho = []
     fillListFromFileContent("chaine.txt", matrixWhoEatWho)
-    print(matrixWhoEatWho)
+    a = makePredatorsFromMatrixWhoEatWhoAndAnimalNames(matrixWhoEatWho, indexAnimals)
+    print(a)
